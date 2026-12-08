@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Rec</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #16181d; overflow: hidden; user-select: none; }
+  body { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: #eceef2; }
+
+  .bar {
+    height: 100%;
+    display: flex; align-items: center; gap: 6px;
+    padding: 0 8px 0 4px;
+    background: #16181d;
+    -webkit-app-region: drag;
+  }
+  .grip {
+    width: 14px; align-self: stretch;
+    display: grid; place-items: center;
+    color: #4a505c; cursor: grab;
+  }
+  button {
+    -webkit-app-region: no-drag;
+    width: 36px; height: 36px; flex: none;
+    display: grid; place-items: center;
+    border: 0; border-radius: 10px;
+    background: #23262e; color: #eceef2;
+    cursor: pointer;
+    transition: background .12s, opacity .12s, transform .08s;
+  }
+  button:hover:not(:disabled) { background: #30343e; }
+  button:active:not(:disabled) { transform: scale(.94); }
+  button:disabled { opacity: .32; cursor: default; }
+  button:focus-visible { outline: 2px solid #7aa7ff; outline-offset: 1px; }
+  button.small { width: 28px; height: 28px; border-radius: 8px; background: transparent; color: #8b92a0; }
+  button.small:hover:not(:disabled) { background: #23262e; color: #eceef2; }
+
+  #rec .dot { width: 16px; height: 16px; border-radius: 50%; background: #ff3b3b; }
+  #rec:disabled { opacity: 1; }
+  .recording #rec .dot { animation: pulse 1.2s ease-in-out infinite; }
+  .saving #rec:disabled, .countdown #rec:disabled { opacity: .32; }
+  @keyframes pulse { 50% { opacity: .35; transform: scale(.8); } }
+
+  #status {
+    -webkit-app-region: no-drag;
+    flex: 1; min-width: 0;
+    text-align: center;
+    font-size: 17px; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    -webkit-app-region: drag;
+  }
+  .paused #status { color: #ffc24a; }
+  .saving #status, .done #status, .notice #status { font-size: 13px; font-weight: 500; }
+  .notice #status { color: #9ec1ff; }
+  .done #status { color: #5fd38d; cursor: pointer; -webkit-app-region: no-drag; }
+  .countdown #status { font-size: 22px; color: #ff6b6b; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .recording #rec .dot { animation: none; }
+    button { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar idle" id="bar">
+    <div class="grip" title="Trascina per spostare">
+      <svg width="6" height="18" viewBox="0 0 6 18" fill="currentColor"><circle cx="3" cy="3" r="1.5"/><circle cx="3" cy="9" r="1.5"/><circle cx="3" cy="15" r="1.5"/></svg>
+    </div>
+    <button id="rec" title="Registra (Ctrl+Alt+R)" aria-label="Registra"><span class="dot"></span></button>
+    <button id="pause" title="Pausa (Ctrl+Alt+R)" aria-label="Pausa" disabled>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>
+    </button>
+    <button id="stop" title="Stop e salva (Ctrl+Alt+S)" aria-label="Stop" disabled>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="1.5" y="1.5" width="11" height="11" rx="2"/></svg>
+    </button>
+    <div id="status" role="status">00:00</div>
+    <button id="gear" class="small" title="Impostazioni" aria-label="Impostazioni">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+    <button id="close" class="small" title="Chiudi Rec" aria-label="Chiudi Rec">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>
+    </button>
+  </div>
+  <script src="widget.js"></script>
+</body>
+</html>

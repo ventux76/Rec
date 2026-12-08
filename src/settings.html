@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Rec — Impostazioni</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.45;
+    background: #16181d; color: #eceef2;
+    padding: 22px 24px 20px;
+    user-select: none;
+  }
+  h1 { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  h1 .dot { width: 14px; height: 14px; border-radius: 50%; background: #ff3b3b; }
+  #welcome {
+    margin-top: 14px; padding: 10px 12px;
+    background: #1f2a3d; border: 1px solid #2f4468; border-radius: 10px; color: #cfe0ff;
+  }
+  #welcome[hidden] { display: none; }
+  section { margin-top: 20px; }
+  h2 {
+    font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: #8b92a0; margin-bottom: 8px;
+  }
+  .card { background: #1d2026; border: 1px solid #2c3039; border-radius: 12px; padding: 4px 14px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+  .row + .row { border-top: 1px solid #2c3039; }
+  .row .text { flex: 1; min-width: 0; }
+  .row .hint { color: #8b92a0; font-size: 12px; }
+  #folder {
+    font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px;
+    color: #cfd3db; word-break: break-all; user-select: text;
+  }
+  button {
+    font: inherit; color: #eceef2;
+    background: #2a2e37; border: 1px solid #3a3f4b; border-radius: 8px;
+    padding: 6px 12px; cursor: pointer; white-space: nowrap;
+  }
+  button:hover { background: #343945; }
+  button.primary { background: #ff3b3b; border-color: #ff3b3b; color: #fff; font-weight: 600; }
+  button.primary:hover { background: #ff5252; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #7aa7ff; outline-offset: 2px; }
+  select {
+    font: inherit; color: #eceef2; background: #2a2e37;
+    border: 1px solid #3a3f4b; border-radius: 8px; padding: 5px 8px; max-width: 230px;
+  }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: #ff3b3b; cursor: pointer; }
+  label.row { cursor: pointer; }
+  .keys { color: #8b92a0; font-size: 12.5px; margin-top: 16px; }
+  kbd {
+    font-family: inherit; font-size: 11.5px; color: #cfd3db;
+    background: #23262e; border: 1px solid #3a3f4b; border-radius: 5px; padding: 1px 5px;
+  }
+  footer { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; }
+  #version { color: #8b92a0; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1><span class="dot"></span>Impostazioni di Rec</h1>
+  <div id="welcome" hidden>Benvenuto! Per prima cosa scegli dove vuoi salvare i tuoi video. Potrai cambiarlo quando vuoi dall'ingranaggio.</div>
+
+  <section>
+    <h2>Dove salvo i video</h2>
+    <div class="card">
+      <div class="row">
+        <div class="text"><div id="folder"></div></div>
+      </div>
+      <div class="row">
+        <div class="text hint">File MP4 (H.264 + AAC), pronti per WhatsApp e Telegram</div>
+        <button id="open">Apri</button>
+        <button id="pick">Cambia cartella…</button>
+      </div>
+      <label class="row">
+        <div class="text">Mostra il video nella cartella a fine registrazione</div>
+        <input type="checkbox" id="openFolder">
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Audio</h2>
+    <div class="card">
+      <label class="row">
+        <div class="text">Microfono<div class="hint">La tua voce mentre spieghi</div></div>
+        <input type="checkbox" id="mic">
+      </label>
+      <label class="row">
+        <div class="text">Audio del PC<div class="hint">I suoni riprodotti dal computer</div></div>
+        <input type="checkbox" id="systemAudio">
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Video</h2>
+    <div class="card">
+      <div class="row">
+        <label class="text" for="display">Schermo da registrare</label>
+        <select id="display"></select>
+      </div>
+      <div class="row">
+        <label class="text" for="maxHeight">Qualità<div class="hint">Più bassa = file più leggero da inviare</div></label>
+        <select id="maxHeight">
+          <option value="720">HD 720p (leggero)</option>
+          <option value="1080">Full HD 1080p</option>
+          <option value="0">Originale dello schermo</option>
+        </select>
+      </div>
+      <label class="row">
+        <div class="text">Conto alla rovescia di 3 secondi</div>
+        <input type="checkbox" id="countdown">
+      </label>
+    </div>
+  </section>
+
+  <p class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> registra / pausa / riprendi &nbsp;·&nbsp; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> stop e salva</p>
+
+  <footer><span id="version"></span><button class="primary" id="done">Fatto</button></footer>
+  <script src="settings.js"></script>
+</body>
+</html>
