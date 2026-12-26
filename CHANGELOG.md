@@ -4,6 +4,12 @@ Tutte le modifiche rilevanti a Rec, dalla più recente.
 Quando cambi qualcosa: aggiungi una voce qui, aggiorna `version` in `package.json`, poi commit e push.
 Gli altri PC si aggiornano da soli al successivo avvio dell'app.
 
+## [1.0.1] - 2026-12-26
+
+### Corretto
+- Installazione su un PC nuovo: `npm install` non scaricava più `electron.exe` e `Rec.vbs` si fermava con un errore.
+  Ora viene scaricato sempre, anche quando un aggiornamento cambia la versione di Electron.
+
 ## [1.0.0] - 2026-12-08
 
 Prima versione.

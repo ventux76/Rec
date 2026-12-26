@@ -1,14 +1,15 @@
 {
   "name": "rec",
   "productName": "Rec",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Registratore dello schermo con video MP4 pronti per WhatsApp e Telegram",
   "main": "src/main.js",
   "author": "Rec",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "postinstall": "install-electron"
   },
   "dependencies": {
     "ffmpeg-static": "^5.2.0"
